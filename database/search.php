@@ -1,7 +1,7 @@
 <?php
 include 'conf.php';
 if ($_POST["action"] == "search_term") {
-    $searchTerm = $_POST["data"];
+    $searchTerm = mysqli_real_escape_string($conn, $_POST["data"]);
     $q = $conn->query("SELECT p_title ,p_subtitle   FROM `product` WHERE  p_title LIKE '%{$searchTerm}%'   ");
     $output = "<ul>";
     if (mysqli_num_rows($q) > 0) {
@@ -19,7 +19,7 @@ if ($_POST["action"] == "search_term") {
     echo $output;
 }
 if ($_POST["action"] == "search") {
-    $searchTerm = $_POST["data"];
+    $searchTerm = mysqli_real_escape_string($conn, $_POST["data"]);
     $output = '';
     $limit_per_page  = 3;
     $page = "";
